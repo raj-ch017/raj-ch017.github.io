@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home page in the phosphor-terminal theme.
+  Text lives in the front matter of _pages/about.md (lede, now, boot, sysinfo);
+  the page body of about.md is shown in the "About" section at the bottom.
+{%- endcomment -%}
+<div class="rh">
+  <div class="rh-row rh-top">
+    <section class="rh-hero">
+      <div class="rh-dim">Last login: {{ site.time | date: '%a %b %d %H:%M' }} from embl-rome</div>
+      <h1 class="rh-title">Hi, I'm {{ site.first_name }}.</h1>
+      <p class="rh-lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      <div class="rh-actions">
+        <a class="rt-btn rt-btn-solid" href="{{ '/journey/' | relative_url }}">[ Read my journey ]</a>
+        <a class="rt-btn" href="{{ '/cv/' | relative_url }}">[ Open CV ]</a>
+      </div>
+    </section>
+
+    <figure class="rh-holo">
+      <canvas id="brain-holo" data-rgb="124,217,92" role="img" aria-label="Rotating hologram of a brain"></canvas>
+      <figcaption>
+        brain.holo · <span id="brain-state">rotating</span>
+        <button id="brain-toggle" class="rh-toggle" type="button" aria-pressed="false">[ pause ]</button>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="rh-row rh-mid">
+    <div class="rh-cards">
+      <section class="rh-card">
+        <div class="rh-cmd">$ cat now.txt</div>
+        <h2>Now</h2>
+        <ul class="rh-list">
+          {%- for item in page.now %}
+            <li>» {{ item }}</li>
+          {%- endfor %}
+        </ul>
+        <a class="rh-more" href="{{ '/projects/' | relative_url }}">→ all projects</a>
+      </section>
+
+      <section class="rh-card">
+        <div class="rh-cmd">$ ./journey --boot</div>
+        <h2>How I got here</h2>
+        <div class="rh-boot">
+          {%- for b in page.boot %}
+            <div class="rh-boot-row">
+              <span>{{ b.step }}</span><span class="rh-dots" aria-hidden="true"></span
+              ><span class="{% if b.status == 'RUNNING' %}rh-hi{% endif %}">{{ b.status }}</span>
+            </div>
+          {%- endfor %}
+        </div>
+        <a class="rh-more" href="{{ '/journey/' | relative_url }}">→ full timeline</a>
+      </section>
+    </div>
+
+    <aside class="rh-sysinfo" aria-label="System info">
+      <div class="rh-sysinfo-title">[ SYSINFO ]</div>
+      <dl>
+        {%- for row in page.sysinfo %}
+          <dt>{{ row.k }}</dt>
+          <dd>{{ row.v }}</dd>
+        {%- endfor %}
+      </dl>
+      <div class="rh-swatches" aria-hidden="true">
+        <span style="background: #1e4d2b"></span><span style="background: #4e8a3e"></span
+        ><span style="background: #7cd95c"></span><span style="background: #ffb000"></span
+        ><span style="background: #e6ede6"></span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="rh-about" id="about">
+    <div class="rh-cmd">$ cat about.txt</div>
+    <h2>About</h2>
+    <div class="rh-about-body">{{ content }}</div>
+  </section>
+</div>
+
+<script src="{{ '/assets/js/brain.js' | relative_url | bust_file_cache }}" defer></script>

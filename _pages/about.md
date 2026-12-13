@@ -1,27 +1,40 @@
 ---
-layout: about
+layout: home
 title: about
 permalink: /
-subtitle: Just a brain trying to learn about itself and its place in nature.
 
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: <p> 📷 Giving a presentation on ‘Introduction to Neuroscience’ to undergraduate students. The focus wasn’t on ‘what an axon is’ but on the field's evolution from Galen to modern neuroscience. </p>
+# The short intro under "Hi, I'm Rajdeep." Markdown links work.
+lede: >-
+  Mechanical engineer turned neuroscientist. I'm a scientific trainee at EMBL Rome,
+  where I lead the analysis for a project in the [Gross Group](https://www.embl.org/groups/gross/),
+  modelling how decisions are made under uncertainty.
 
-selected_papers: false # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+# "Now" card
+now:
+  - A DeepLabCut pipeline to track behaviour from video
+  - A POMDP model of decision-making under uncertainty
+  - Writing up notebooks as Jupyter Books
 
-announcements:
-  enabled: false # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+# "How I got here" card. status: OK or RUNNING
+boot:
+  - step: mechanical engineering
+    status: OK
+  - step: teaching myself maths & code
+    status: OK
+  - step: research assistant, IISc
+    status: OK
+  - step: EMBL Rome, Feb 2026
+    status: RUNNING
 
-latest_posts:
-  enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+# SYSINFO box (k = label, v = value)
+sysinfo:
+  - { k: os, v: engineer → neuro v2.0 }
+  - { k: host, v: EMBL Rome · Gross Group }
+  - { k: uptime, v: since Feb 2026 }
+  - { k: shell, v: Python }
+  - { k: tools, v: "DeepLabCut, POMDPs" }
+  - { k: off-duty, v: "F1, history, maths" }
+  - { k: theme, v: phosphor }
 ---
 
 

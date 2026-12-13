@@ -1,9 +1,9 @@
 ---
 layout: page
 permalink: /cv/
-title: cv
+title: CV
 nav: true
-nav_order: 5
+nav_order: 3
 description: A formal listing of all the things I have done so far!  
 ---
 
