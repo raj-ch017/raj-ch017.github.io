@@ -49,7 +49,7 @@
   period: Dec 2024
   start: "2024-12"
   strand: programming
-  summary: Computational tools (MATLAB, Python, PyMOL and R) for analysing biological data.
+  summary: Working in a science lab, I saw how much of biology now runs on data. This MIT workshop-style course was a quick tour of the computational tools behind it, using MATLAB, Python, and R to solve problems ranging from population biology and enzyme kinetics to visual neuroscience, gene expression, and genomics.
   cert: assets/certificates/mitx-quantitative-biology.pdf
 
 - id: iisc
@@ -101,7 +101,8 @@
   period: May 2023
   start: "2023-05"
   strand: brain
-  summary: Neural signalling, brain structure, sensation and perception, and how the brain drives decisions and behaviour.
+  summary: The focus then shifted to studying the brain properly. Harvard's course started with the electrical properties of a single neuron, moved on to how neurons communicate in networks, and ended with the brain as a whole. It gave me the biological grounding before Neuromatch.
+  cert: assets/certifications/harvardx-fundamentals-neuroscience.png
 
 - id: calculus-integration
   title: Single Variable Calculus – Integration (18.01x)
@@ -109,7 +110,8 @@
   period: Mar 2023
   start: "2023-03"
   strand: maths
-  summary: Integrals as areas under graphs, techniques for computing them, and applications from beam stress to rocket distance.
+  summary: Part 2 in the Calculus sequence. After learning to take functions apart with derivatives, this course taught how to add them back up with integrals. And, of course, a hard-hitting realization emerged: Integration is much more difficult than Differentiation. :)
+  cert: assets/certifications/mitx-calculus-integration.png
 
 # ----------------------------------- 2022 -------------------------------------
 
@@ -119,7 +121,8 @@
   period: Dec 2022
   start: "2022-12"
   strand: programming
-  summary: Python 3 scripting for everyday tasks, including data analysis, visualisation and debugging.
+  summary: A few months into my first job, I realized I was spending too much time on repetitive reports. This four-course specialization from Rice University taught me how to write Python scripts that read, clean, analyze, and plot data from files, which was exactly what I needed to automate that work.
+  cert: assets/certifications/coursera-scripting-python.png
 
 - id: computational-thinking
   title: Computational Thinking using Python
@@ -127,7 +130,8 @@
   period: Dec 2022
   start: "2022-12"
   strand: programming
-  summary: Computation, algorithms, testing, debugging and algorithmic complexity, taught through Python.
+  summary: I realized that knowing how to write code is not the same as thinking through a problem with it. This two-course series, offered by MIT, helped fill that gap. It started with algorithms, complexity, and object-oriented programming. Later, the course introduced optimization, simulation, and the basics of statistics and machine learning.
+  cert: assets/certifications/mitx-computational-thinking-python.png
 
 - id: python-for-research
   title: Using Python for Research
@@ -135,8 +139,9 @@
   period: Sep 2022
   start: "2022-09"
   strand: programming
-  summary: A bridge from basic to advanced Python through research-oriented tools and case studies.
+  summary: Up to this point, the courses had been about learning the language. This course was the first time I used it as a researcher would, working with NumPy, pandas, and matplotlib through a series of case studies on real datasets. It was also where I started to see programming as a tool for doing science.
   applied: My Python case studies Jupyter Book.
+  cert: assets/certifications/harvardx-python-for-research.png
 
 - id: calculus-differentiation
   title: Single Variable Calculus – Differentiation (18.01x)
@@ -144,7 +149,8 @@
   period: Aug 2022
   start: "2022-08"
   strand: maths
-  summary: Derivatives, graph sketching, approximations and optimisation.
+  summary: With Precalculus done, it was finally time for Calculus itself. Coming from engineering, I had used derivatives many times without really knowing why they worked. This course from MIT changed that, as it built up differentiation from limits and then applied it to approximations, optimizations, and related rates.
+  cert: assets/certifications/mitx-calculus-differentiation.png
 
 - id: focus-edumatics
   title: Online Mathematics Tutor
@@ -152,7 +158,7 @@
   period: Aug 2022 – May 2023
   start: "2022-08"
   strand: career
-  summary: My first job! My role involved tutoring kids on maths. It was challenging in a fun way since I had to come up with various ways of explaining topics to help solve doubts.
+  summary: My first job! My role involved tutoring kids on maths. It was challenging (in a fun way) since I had to come up with various ways of explaining topics to help solve doubts.
   points:
     - Analysed tutoring data to track performance trends, keeping a 4.9/5 average KPI rating.
     - Built Excel dashboards and automated recurring reports in Python, cutting manual effort by 50%.
@@ -164,7 +170,8 @@
   period: Apr 2022
   start: "2022-04"
   strand: programming
-  summary: From the basics to object-oriented design, PyGame and recursion.
+  summary: The crash course had given me the basic knowledge. But I wanted to write proper programs and not just short scripts. This four-course specialization delved deeper into Python, covering functions, modules, file I/O, and object-oriented programming.
+  cert: coursera-programming-python.png
 
 # ----------------------------------- 2021 -------------------------------------
 
@@ -174,7 +181,8 @@
   period: Dec 2021
   start: "2021-12"
   strand: programming
-  summary: Python fundamentals, with no prior programming needed.
+  summary: I wanted to learn a general-purpose programming language, and that is how I started my journey into Python. This crash course introduced the basics of Python and related constructs, such as loops and data structures. 
+  cert: assets/certifications/coursera-crash-course-python.png
 
 - id: math-thinking-cs
   title: Mathematical Thinking in Computer Science
@@ -182,7 +190,8 @@
   period: Nov 2021
   start: "2021-11"
   strand: maths
-  summary: Up next, I wanted a taste of abstract maths. Specifically, I was looking for topics that could be applied in programming and that's how I ended up taking this course.
+  summary: So far, the courses I have completed have focused on building my foundation in engineering mathematics. But I was intrigued by mathematical topics that could be applied in programming. Hence, I ended up enrolling in this course to better understand how mathematical principles can be used as a guide for writing logically sound code.
+  cert: assets/certifications/coursera-mathematical-thinking-cs.png
 
 - id: precalculus
   title: Precalculus through Data and Modelling
@@ -190,7 +199,8 @@
   period: Oct 2021
   start: "2021-10"
   strand: maths
-  summary: Continuing my work on my mathematical skills, next up was this three-course specialisation that introduced precalculus topics.
+  summary: With fundamentals in Algebra rebuilt, the next goal was to go through the concepts required for Calculus. Enrolling in this three-course specialization helped build my understanding of functions, their properties, and how they are used for modeling real-world phenomena.
+  cert: assets/certifications/coursera-precalculus.png
 
 - id: matlab
   title: Introduction to MATLAB
@@ -198,7 +208,8 @@
   period: Oct 2021
   start: "2021-10"
   strand: programming
-  summary: A first step into programming with MATLAB.
+  summary: Alongside rebuilding my maths skill, I wanted to start learning programming as well. MATLAB was the obvious choice for an engineering student. The course introduced the basics through MATLAB, from variables and matrices to loops, functions and plotting.
+  cert: assets/certifications/coursera-intro-matlab.png
 
 - id: algebra
   title: "Algebra: Elementary to Advanced"
@@ -206,7 +217,8 @@
   period: Sep 2021
   start: "2021-09"
   strand: maths
-  summary: I had identified a problem - my mathematics was weak. As a way of solving that problem, I enrolled myself in this three-course specialisation.
+  summary: I found myself going through my engineering courses without a deeper understanding. The problem was easy to identify: My math skills were poor. I had trouble solving equations. I decided to solidify my foundations and enrolled in this three-course specialization offered by Johns Hopkins University on Coursera.
+  cert: assets/certifications/coursera-algebra.png
 
 # ----------------------------------- 2020 -------------------------------------
 
@@ -216,7 +228,7 @@
   period: 2020
   start: "2020-04"
   strand: brain
-  summary: A pandemic-fuelled binge of brain documentaries, combined with tons of self-reflection, turned my attention back to the brain. This time, I couldn't resist the pull, let my curiosity lead me, and it became my entry point into neuroscience.
+  summary: A pandemic-fuelled binge of brain documentaries, combined with tons of self-reflection, turned my attention back to the brain. This time, I could not resist the pull, let myself be guided by my curiosity, and that became my entry point into neuroscience.
 
 # ----------------------------------- 2018 -------------------------------------
 
@@ -226,5 +238,5 @@
   period: 2018 – 2022
   start: "2018-08"
   strand: career
-  summary: Shared a keen interest in Physics and Psychology. Initially, I wanted to pursue a degree in Psychology but circumstances
-          led me towards engineering. Mechanical seemed applied Physics in disguise, so I chose it.
+  summary: Upon graduating from high school, I was interested in Physics and Psychology. Initially, I wanted to pursue a degree in Psychology, but circumstances
+          led me towards engineering. Mechanical seemed like applied Physics in disguise, so I chose it.
