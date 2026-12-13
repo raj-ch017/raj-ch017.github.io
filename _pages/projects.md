@@ -4,7 +4,7 @@ title: projects
 permalink: /projects/
 description: A collection of my cool projects. The more I learn, the more this list grows.
 nav: true
-nav_order: 3
+nav_order: 4
 display_categories: [fun]
 horizontal: false
 ---

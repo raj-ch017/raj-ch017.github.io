@@ -1,30 +1,25 @@
-{% capture footer_contents %}
-  &copy; Copyright {{ site.time | date: '%Y' }}
-  {{ site.first_name }}
-  {{ site.middle_name }}
-  {{ site.last_name }}. {{ site.footer_text }}
-  {% if site.impressum_path %}
-    <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-  {% endif %}
-  {% if site.last_updated %}
-    Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-  {% endif %}
-{% endcapture %}
+<footer class="rt-footer" role="contentinfo">
+  <div class="container rt-footer-inner">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }} · EMBL ROME · 41.9°N 12.5°E</span>
+    <span class="rt-footer-links">
+      {%- if site.data.socials.email -%}
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">email</a>
+      {%- endif -%}
+      {%- if site.data.socials.github_username -%}
+        <a href="https://github.com/{{ site.data.socials.github_username }}" rel="me">github</a>
+      {%- endif -%}
+      {%- if site.data.socials.linkedin_username -%}
+        <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" rel="me">linkedin</a>
+      {%- endif -%}
+    </span>
+    <span>
+      built with Jekyll · hosted on GitHub Pages
+      {%- if site.last_updated %} · last updated {{ 'now' | date: '%Y-%m-%d' }}{% endif %}
+    </span>
+  </div>
+</footer>
 
-{% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
-      {{ footer_contents }}
-    </div>
-  </footer>
-{% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
-    {% if site.newsletter.enabled %}
-      {% include newsletter.liquid %}
-    {% endif %}
-
-    <div class="container">
-      {{ footer_contents }}
-    </div>
-  </footer>
-{% endif %}
+{%- if site.goatcounter_code %}
+  <!-- Visitor counting (GoatCounter: no cookies; never counts localhost) -->
+  <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{%- endif %}
