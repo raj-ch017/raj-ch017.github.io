@@ -3,18 +3,18 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [{
-    id: "nav-about",
-    title: "about",
+    id: "nav-home",
+    title: "home",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-projects",
-          title: "projects",
-          description: "A collection of my cool projects. The more I learn, the more this list grows.",
+  },{id: "nav-about",
+          title: "about",
+          description: "cat about.txt",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/projects/";
+            window.location.href = "/about/";
           },
         },{id: "nav-journey",
           title: "journey",
@@ -24,11 +24,32 @@ ninja.data = [{
             window.location.href = "/journey/";
           },
         },{id: "nav-cv",
-          title: "cv",
+          title: "CV",
           description: "A formal listing of all the things I have done so far!",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A collection of my cool projects. The more I learn, the more this list grows.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-notebooks",
+          title: "notebooks",
+          description: "jupyter-book list --shelf",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/notebooks/";
+          },
+        },{id: "nav-contact",
+          title: "contact",
+          description: "finger rajdeep",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/contact/";
           },
         },{id: "projects-python-case-studies",
           title: 'Python Case Studies',
@@ -40,30 +61,4 @@ ninja.data = [{
           description: "Predicting Personality Traits from Cognitive Task Performance",
           section: "Projects",handler: () => {
               window.location.href = "/projects/task_fmri/";
-            },},{
-      id: 'light-theme',
-      title: 'Change theme to light',
-      description: 'Change the theme of the site to Light',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("light");
-      },
-    },
-    {
-      id: 'dark-theme',
-      title: 'Change theme to dark',
-      description: 'Change the theme of the site to Dark',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("dark");
-      },
-    },
-    {
-      id: 'system-theme',
-      title: 'Use system default theme',
-      description: 'Change the theme of the site to System Default',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("system");
-      },
-    },];
+            },},];
