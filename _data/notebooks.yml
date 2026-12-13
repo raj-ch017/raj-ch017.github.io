@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Books on the Notebooks page (/notebooks/), in shelf order.
+#
+#   id      short name, no spaces (used for links: /notebooks/#python-case-studies)
+#   title   shown on the spine and the card
+#   status  published | in progress | drafting   (sets the spine style)
+#   blurb   one line on the card
+#   url     optional: where the book is published
+# -----------------------------------------------------------------------------
+
+- id: python-case-studies
+  title: Python case studies
+  status: published
+  blurb: Python applied to research problems, worked through notebook by notebook.
+  url: https://raj-ch017.github.io/python-case-studies/intro.html
+
+- id: python-3-john-hunt
+  title: Python 3, after John Hunt
+  status: in progress
+  blurb: Notebooks being finished.
+
+- id: python-notes
+  title: Python notes
+  status: drafting
+  blurb: My own notes, not tied to a course.
+
+- id: f1
+  title: F1 data
+  status: drafting
+  blurb: Formula 1, in notebooks.

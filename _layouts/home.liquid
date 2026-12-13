@@ -3,8 +3,8 @@ layout: default
 ---
 {%- comment -%}
   Home page in the phosphor-terminal theme.
-  Text lives in the front matter of _pages/about.md (lede, now, boot, sysinfo);
-  the page body of about.md is shown in the "About" section at the bottom.
+  Text lives in the front matter of _pages/home.md (lede, now, boot, sysinfo).
+  The visitor count comes from GoatCounter (goatcounter_code in _config.yml).
 {%- endcomment -%}
 <div class="rh">
   <div class="rh-row rh-top">
@@ -62,6 +62,10 @@ layout: default
           <dt>{{ row.k }}</dt>
           <dd>{{ row.v }}</dd>
         {%- endfor %}
+        {%- if site.goatcounter_code %}
+          <dt class="rh-visits" hidden>visitors</dt>
+          <dd class="rh-visits rh-hi" hidden id="visitor-count"></dd>
+        {%- endif %}
       </dl>
       <div class="rh-swatches" aria-hidden="true">
         <span style="background: #1e4d2b"></span><span style="background: #4e8a3e"></span
@@ -71,11 +75,18 @@ layout: default
     </aside>
   </div>
 
-  <section class="rh-about" id="about">
-    <div class="rh-cmd">$ cat about.txt</div>
-    <h2>About</h2>
-    <div class="rh-about-body">{{ content }}</div>
-  </section>
 </div>
 
 <script src="{{ '/assets/js/brain.js' | relative_url | bust_file_cache }}" defer></script>
+{%- if site.goatcounter_code %}
+  <script>
+    // Total visitors from GoatCounter; the line stays hidden if it can't load.
+    fetch("https://{{ site.goatcounter_code }}.goatcounter.com/counter/TOTAL.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => {
+        document.getElementById("visitor-count").textContent = d.count;
+        document.querySelectorAll(".rh-visits").forEach((el) => (el.hidden = false));
+      })
+      .catch(() => {});
+  </script>
+{%- endif %}
