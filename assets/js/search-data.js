@@ -16,12 +16,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/about/";
           },
-        },{id: "nav-journey",
-          title: "journey",
-          description: "From mechanical engineering to computational neuroscience. The courses, tools and roles along the way.",
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A collection of my cool projects. The more I learn, the more this list grows.",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/journey/";
+            window.location.href = "/projects/";
           },
         },{id: "nav-cv",
           title: "CV",
@@ -30,23 +30,9 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "nav-projects",
-          title: "projects",
-          description: "A collection of my cool projects. The more I learn, the more this list grows.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/projects/";
-          },
-        },{id: "nav-notebooks",
-          title: "notebooks",
-          description: "jupyter-book list --shelf",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/notebooks/";
-          },
         },{id: "nav-contact",
           title: "contact",
-          description: "finger rajdeep",
+          description: "ping rajdeep",
           section: "Navigation",
           handler: () => {
             window.location.href = "/contact/";
