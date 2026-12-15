@@ -2,37 +2,37 @@
 layout: home
 title: home
 permalink: /
-
-# The short intro under "Hi, I'm Rajdeep." Markdown links work.
-lede: >-
-  Mechanical engineer turned neuroscientist. I'm a scientific trainee at EMBL Rome,
-  where I lead the analysis for a project in the [Gross Group](https://www.embl.org/groups/gross/),
-  modelling how decisions are made under uncertainty.
-
-# "Now" card
+tagline_from: engineer
+tagline_to: neuroscientist
+lede: I'm a scientific trainee at EMBL Rome, where I lead the analysis for a project in the [Gross Group](https://www.embl.org/groups/gross/), modelling how decisions are made under conflict.
 now:
-  - A DeepLabCut pipeline to track behaviour from video
-  - A POMDP model of decision-making under uncertainty
-  - Writing up notebooks as Jupyter Books
-
-# "How I got here" card. status: OK or RUNNING
+  - analysing conflict under defeat @ EMBL Rome
+  - "modelling behaviour: DeepLabCut → POMDPs"
+  - "side builds: arduino & electronics"
 boot:
-  - step: mechanical engineering
+  - step: B.Tech mech. eng., MAKAUT
     status: OK
-  - step: teaching myself maths & code
+  - step: maths tutor, Focus Edumatics
+    status: OK
+  - step: technical editor, Packt
     status: OK
   - step: research assistant, IISc
     status: OK
-  - step: EMBL Rome, Feb 2026
+  - step: scientific trainee, EMBL Rome
     status: RUNNING
-
-# SYSINFO box (k = label, v = value)
 sysinfo:
-  - { k: os, v: engineer → neuro v2.0 }
-  - { k: host, v: EMBL Rome · Gross Group }
-  - { k: uptime, v: since Feb 2026 }
-  - { k: shell, v: Python }
-  - { k: tools, v: "DeepLabCut, POMDPs" }
-  - { k: off-duty, v: "F1, history, maths" }
-  - { k: theme, v: phosphor }
+  - k: os
+    v: engineer → neuro v2.0
+  - k: host
+    v: EMBL Rome · Gross Group
+  - k: uptime
+    v: since Feb 2026
+  - k: local time
+    v: "@clock"
+  - k: kernel
+    v: curiosity v∞
+  - k: packages
+    v: "@certs"
+  - k: off-duty
+    v: F1, history, maths
 ---

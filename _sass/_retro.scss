@@ -133,11 +133,8 @@ hr {
 .btn,
 img,
 iframe,
-.jr-card,
-.jr-card summary,
-.jr-chip,
-.jr-order,
-.jr-cert-btn,
+.jr-step-btn,
+.jr-btn,
 .jr-dialog {
   border-radius: 0 !important;
 }
@@ -326,6 +323,48 @@ iframe,
   font-size: clamp(3.5rem, 9vw, 6rem);
   line-height: 0.9;
   text-shadow: 0 0 12px var(--rt-glow);
+}
+
+.rh-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: -0.2rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1;
+  text-shadow: 0 0 8px var(--rt-glow);
+}
+
+.rh-spike {
+  width: clamp(90px, 12vw, 130px);
+  height: auto;
+  overflow: visible;
+}
+
+// the spike draws itself, holds, then fires again
+.rh-spike path {
+  fill: none;
+  stroke: var(--rt-hi);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 3px rgba(255, 176, 0, 0.55));
+  animation: rh-spike 2.6s linear infinite;
+}
+
+@keyframes rh-spike {
+  0% { stroke-dashoffset: 100; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-spike path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
 
 .rh-lede {
@@ -677,4 +716,31 @@ iframe,
 
 .rt-book-in-progress .rt-book-status {
   color: var(--rt-hi);
+}
+
+/* ------------------------- about page: journey part ------------------------ */
+
+.rt-journey {
+  clear: both;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px dashed var(--rt-line);
+}
+
+.rt-journey-head {
+  margin-bottom: 1.5rem;
+}
+
+.rt-journey-head h2 {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.rt-journey-head p {
+  color: var(--rt-fg);
+  margin: 0 0 0.4rem;
+  max-width: 46rem;
+}
+
+.rt-journey-head p.rt-journey-tip {
+  color: var(--rt-dim);
 }

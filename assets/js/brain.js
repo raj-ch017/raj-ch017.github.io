@@ -1,6 +1,7 @@
 // Brain hologram for the home page (canvas#brain-holo).
 // A point cloud shaped like a brain, rotating above a projector base.
 // Pauses when off screen; starts paused if the visitor prefers reduced motion.
+// From 1 Dec to 6 Jan it wears a Santa hat (add ?hat=1 or ?hat=0 to the URL to force it).
 (function () {
   const canvas = document.getElementById("brain-holo");
   if (!canvas) return;
@@ -8,7 +9,17 @@
   const toggle = document.getElementById("brain-toggle");
   const label = document.getElementById("brain-state");
   const rgb = (canvas.dataset.rgb || "124,217,92").split(",").map(Number);
-  const col = (a) => "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + a + ")";
+  // colour 0 = hologram green, 1 = hat red, 2 = hat white
+  const palette = [rgb, [255, 70, 70], [240, 248, 240]];
+  const col = (a, c = 0) => {
+    const k = palette[c];
+    return "rgba(" + k[0] + "," + k[1] + "," + k[2] + "," + a + ")";
+  };
+
+  // --- festive season? ---
+  const now = new Date();
+  const force = new URLSearchParams(window.location.search).get("hat");
+  const festive = force !== null ? force === "1" : now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
 
   // --- build the point cloud (seeded, so it looks the same on every visit) ---
   let seed = 7;
@@ -39,6 +50,32 @@
     }
   }
 
+  // --- Santa hat: a cone that flops over to one side, a fluffy brim and a pompom ---
+  if (festive) {
+    const Y0 = 0.55, RX = 0.5, RZ = 0.64, TX = 0.62, TY = 1.62;
+    // hide the top of the brain under the hat
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const [x, y, z] = pts[i];
+      if (y > Y0 + 0.03 && (x / RX) ** 2 + (z / RZ) ** 2 < 1) pts.splice(i, 1);
+    }
+    for (let i = 0; i < 1100; i++) {
+      // cone, sampled more densely near the wide base; it rises, then flops sideways
+      const h = 1 - Math.sqrt(rnd()), t = rnd() * Math.PI * 2, w = 1 - h;
+      const x0 = TX * h ** 2.5, y0 = Y0 + (TY - Y0 + 0.45) * h - 0.45 * h ** 3;
+      pts.push([x0 + RX * 0.9 * w * Math.cos(t), y0, RZ * 0.9 * w * Math.sin(t), 1]);
+    }
+    for (let i = 0; i < 420; i++) {
+      // brim: a fat ring around the base
+      const t = rnd() * Math.PI * 2, u = rnd() * Math.PI * 2, r = 0.075;
+      pts.push([(RX + r * Math.cos(u)) * Math.cos(t), Y0 + r * 1.2 * Math.sin(u), (RZ + r * Math.cos(u)) * Math.sin(t), 2]);
+    }
+    for (let i = 0; i < 170; i++) {
+      // pompom at the tip
+      const [dx, dy, dz] = dir(), r = 0.1 * (0.85 + 0.15 * rnd());
+      pts.push([TX + 0.03 + dx * r, TY - 0.04 + dy * r, dz * r, 2]);
+    }
+  }
+
   // --- drawing ---
   let W = 0;
   function resize() {
@@ -51,7 +88,8 @@
   let angle = 0.6;
   function draw(ts) {
     g.clearRect(0, 0, W, W);
-    const cx = W / 2, cy = W * 0.44, R = W * 0.36, base = W * 0.86;
+    // with the hat on, the brain sits a little lower and smaller so the hat fits
+    const cx = W / 2, cy = W * (festive ? 0.55 : 0.44), R = W * (festive ? 0.28 : 0.36), base = W * 0.86;
 
     // projector light cone and rings
     const cone = g.createLinearGradient(0, base, 0, cy);
@@ -89,7 +127,7 @@
       let al = (0.25 + 0.6 * (1 - (z2 + 1) / 2)) * flick;
       if (Math.abs(Y - scanY) < 5 * px) al = Math.min(1, al + 0.5);
       const sz = (0.8 + s * 0.7) * px;
-      g.fillStyle = col(al.toFixed(3));
+      g.fillStyle = col(al.toFixed(3), p[3] || 0);
       g.fillRect(X, Y, sz, sz);
     }
     g.globalCompositeOperation = "source-over";

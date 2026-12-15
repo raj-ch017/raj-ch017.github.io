@@ -1,0 +1,127 @@
+{%- comment -%}
+  Journey section of the About page (/about/#journey).
+  Left: career & education steps (strand: career, plus the spark).
+  Right: every other entry is a course, drawn as a node in the brain circuit
+  by assets/js/journey.js. On phones the circuit becomes a package list.
+  All content comes from _data/journey.yml.
+{%- endcomment -%}
+{%- assign all = site.data.journey -%}
+{%- assign steps = all | where_exp: "e", "e.strand == 'career' or e.id == 'spark'" | where_exp: "e", "e.timeline != false" | sort: "start" | reverse -%}
+{%- assign courses = all | where_exp: "e", "e.strand != 'career' and e.id != 'spark'" | sort: "start" -%}
+
+<div class="jr" id="jr">
+  <div class="jr-layout">
+
+    <ol class="jr-steps">
+      {%- for e in steps %}
+        {%- assign parts = e.period | split: " – " %}
+        <li class="jr-step{% if e.id == 'spark' %} is-spark{% endif %}" id="{{ e.id }}" data-step="{{ e.id }}">
+          <span class="jr-dot" aria-hidden="true"></span>
+          <button type="button" class="jr-step-btn" aria-expanded="false" aria-controls="{{ e.id }}-panel">
+            <span class="jr-when">{{ parts[0] }}{% if parts[1] %}<br>– {{ parts[1] }}{% endif %}</span>
+            <span class="jr-what">
+              <span class="jr-title">{{ e.title | escape }}</span>
+              <span class="jr-org">{{ e.org | escape }}</span>
+            </span>
+            {%- if e.period contains "present" %}<span class="jr-running">RUNNING</span>{% endif %}
+          </button>
+          <div class="jr-panel" id="{{ e.id }}-panel" hidden>
+            <p>{{ e.summary | escape }}</p>
+            {%- if e.points %}
+              <ul>
+                {%- for p in e.points %}
+                  <li>{{ p | escape }}</li>
+                {%- endfor %}
+              </ul>
+            {%- endif %}
+            {%- if e.id == 'spark' %}
+              <button type="button" class="jr-btn jr-pulse-btn">↯ send a pulse through the circuit</button>
+            {%- endif %}
+            {%- if e.uses %}
+              <p class="jr-uses jr-wide-only">→ lights {{ e.uses.size }} {% if e.uses.size == 1 %}course{% else %}courses{% endif %} in the circuit</p>
+              <p class="jr-uses jr-narrow-only">→ drew on:
+                {%- for u in e.uses %}
+                  {%- assign c = all | where: "id", u | first %} {{ c.label | default: c.title | escape }}{% unless forloop.last %},{% endunless %}
+                {%- endfor %}
+              </p>
+            {%- endif %}
+          </div>
+        </li>
+      {%- endfor %}
+    </ol>
+
+    <div class="jr-side">
+      <div class="jr-side-head">
+        <p class="jr-cmd">$ ls ~/courses --completed</p>
+        <h3>List of courses</h3>
+        <p class="jr-wide-only">Each dot is a course I finished, certificate included.</p>
+        <p class="jr-narrow-only">{{ courses.size }} courses, each with a certificate.</p>
+      </div>
+
+      <div class="jr-circuit jr-wide-only" id="jr-circuit" role="group" aria-label="Brain circuit of the courses I have taken"></div>
+
+      <div class="jr-info jr-wide-only" id="jr-info" aria-live="polite">
+        <p class="jr-hint">Click an experience on the left to light up the courses behind it, or click any course in the circuit.</p>
+      </div>
+
+      <div class="jr-legend jr-wide-only" aria-hidden="true">
+        {%- assign nm = courses | where: "strand", "maths" | size %}
+        {%- assign np = courses | where: "strand", "programming" | size %}
+        {%- assign nb = courses | where: "strand", "brain" | size %}
+        <span><i style="color: var(--strand-maths)">●</i> maths · {{ nm }}</span>
+        <span><i style="color: var(--strand-programming)">●</i> programming · {{ np }}</span>
+        <span><i style="color: var(--strand-brain)">●</i> brain science · {{ nb }}</span>
+        <span><i style="color: var(--rt-hi)">↯</i> the spark</span>
+      </div>
+
+      <div class="jr-pkg jr-narrow-only">
+        {%- assign groups = "maths|programming|brain" | split: "|" %}
+        {%- for g in groups %}
+          {%- assign items = courses | where: "strand", g %}
+          <details class="jr-pkg-group" style="--c: var(--strand-{{ g }})"{% if forloop.first %} open{% endif %}>
+            <summary><span>{% if g == "brain" %}brain-science{% else %}{{ g }}{% endif %}</span><span class="jr-pkg-n">{{ items.size }} installed</span></summary>
+            <ul>
+              {%- for c in items %}
+                <li id="pkg-{{ c.id }}">
+                  <span class="jr-pkg-name">{{ c.label | default: c.title | escape }}</span>
+                  <span class="jr-pkg-year">{{ c.start | slice: 0, 4 }}</span>
+                  {%- if c.cert %}
+                    <button type="button" class="jr-cert-btn jr-pkg-cert" data-cert="{{ c.cert | relative_url }}" data-cert-title="{{ c.title | escape }}">[cert]</button>
+                  {%- endif %}
+                </li>
+              {%- endfor %}
+            </ul>
+          </details>
+        {%- endfor %}
+        <p class="jr-pkg-spark">↯ the spark, {{ steps | where: "id", "spark" | map: "period" | first }} · powers all {{ courses.size }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script type="application/json" id="jr-data">
+{
+  "courses": [
+    {%- for c in courses %}
+    {"id": {{ c.id | jsonify }}, "strand": {{ c.strand | jsonify }}, "label": {{ c.label | default: c.title | jsonify }}, "title": {{ c.title | jsonify }}, "org": {{ c.org | jsonify }}, "period": {{ c.period | jsonify }}, "cert": {% if c.cert %}{{ c.cert | relative_url | jsonify }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "steps": [
+    {%- for e in steps %}
+    {"id": {{ e.id | jsonify }}, "title": {{ e.title | jsonify }}, "short": {{ e.short | default: e.org | jsonify }}, "uses": {% if e.uses %}{{ e.uses | jsonify }}{% else %}[]{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+
+<dialog id="jr-dialog" class="jr-dialog" aria-labelledby="jr-dialog-title">
+  <div class="jr-dialog-bar">
+    <span id="jr-dialog-title" class="jr-dialog-title"></span>
+    <a id="jr-dialog-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
+    <button type="button" id="jr-dialog-close" aria-label="Close certificate">&times;</button>
+  </div>
+  <div id="jr-dialog-body" class="jr-dialog-content"></div>
+</dialog>
+
+<script defer src="{{ '/assets/js/journey.js' | relative_url | bust_file_cache }}"></script>

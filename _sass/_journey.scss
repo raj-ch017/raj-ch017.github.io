@@ -1,307 +1,502 @@
 /*******************************************************************************
- * Journey timeline (page: /journey/)
- * Written as plain CSS on purpose. Colours come from the variables defined in
- * _custom.scss (--strand-maths, --strand-programming, --strand-brain).
+ * Journey section of the About page (/about/#journey): career steps on the
+ * left, the brain circuit of courses on the right, a package list on phones.
+ * Colours come from _retro.scss (--strand-*, --rt-*).
  ******************************************************************************/
 
-:root {
-  --strand-career: #a21caf;
-}
-
-html[data-theme="dark"] {
-  --strand-career: #e9a8f5;
-}
-
-/* ----------------------------- controls ----------------------------------- */
-
-.jr-controls {
+.jr-layout {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  margin-bottom: 2rem;
+  gap: 2rem 2.25rem;
+  align-items: flex-start;
 }
 
-.jr-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.jr-chip,
-.jr-order,
-.jr-cert-btn {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1;
-  padding: 0.5rem 0.85rem;
-  color: var(--global-text-color);
-  background: transparent;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.jr-chip::before {
-  content: "";
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.45rem;
-  border-radius: 50%;
-  background: var(--chip, var(--global-text-color-light));
-}
-
-.jr-chip[data-filter="all"]::before {
+.jr-narrow-only {
   display: none;
 }
 
-.jr-chip[data-filter="maths"] {
-  --chip: var(--strand-maths);
+/* ------------------------------- steps ------------------------------------ */
+
+.jr-steps {
+  flex: 1 1 340px;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--rt-line);
 }
 
-.jr-chip[data-filter="programming"] {
-  --chip: var(--strand-programming);
+.jr-step {
+  position: relative;
+  margin: 0 0 0.35rem;
+  padding-left: 1.1rem;
 }
 
-.jr-chip[data-filter="brain"] {
-  --chip: var(--strand-brain);
+.jr-dot {
+  position: absolute;
+  left: -8px;
+  top: 1.15rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--strand-career);
+  background: var(--rt-bg);
 }
 
-.jr-chip[data-filter="career"] {
-  --chip: var(--strand-career);
+.jr-step.is-spark .jr-dot {
+  border-color: var(--rt-hi);
+  background: var(--rt-hi);
 }
 
-.jr-chip:hover,
-.jr-order:hover,
-.jr-cert-btn:hover {
-  border-color: var(--global-theme-color);
-  color: var(--global-theme-color);
+.jr-step.is-open .jr-dot,
+.jr-step.is-related .jr-dot {
+  background: var(--strand-career);
+  box-shadow: 0 0 10px var(--strand-career);
 }
 
-.jr-chip.is-active {
-  border-color: var(--global-theme-color);
-  background: var(--global-theme-color);
-  color: var(--global-hover-text-color);
+.jr-step.is-spark.is-open .jr-dot {
+  background: var(--rt-hi);
+  box-shadow: 0 0 10px var(--rt-hi);
 }
 
-.jr-chip:focus-visible,
-.jr-order:focus-visible,
-.jr-cert-btn:focus-visible,
-.jr-card summary:focus-visible {
-  outline: 2px solid var(--global-theme-color);
+.jr-step-btn {
+  display: flex;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.jr-step-btn:hover,
+.jr-step.is-open .jr-step-btn {
+  border-color: var(--rt-line);
+}
+
+.jr-step-btn:focus-visible,
+.jr-node:focus-visible,
+.jr-btn:focus-visible,
+.jr-pkg summary:focus-visible {
+  outline: 2px dashed var(--strand-career);
   outline-offset: 2px;
 }
 
-/* ----------------------------- timeline ----------------------------------- */
-
-.jr-timeline,
-.jr-items {
-  display: flex;
-  flex-direction: column;
-}
-
-.jr-timeline.is-reversed,
-.jr-timeline.is-reversed .jr-items {
-  flex-direction: column-reverse;
-}
-
-.jr-year {
-  margin-bottom: 1.5rem;
-}
-
-.jr-year[hidden],
-.jr-card[hidden] {
-  display: none;
-}
-
-.jr-year-label {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--global-text-color-light);
-  margin: 0 0 1rem;
-  padding: 0;
-}
-
-.jr-items {
-  margin-left: 6px;
-  padding-left: 1.6rem;
-  border-left: 2px solid var(--global-divider-color);
-}
-
-/* ------------------------------ cards ------------------------------------- */
-
-.jr-card {
-  --strand: var(--global-theme-color);
-  position: relative;
-  margin-bottom: 0.9rem;
-  background: var(--global-card-bg-color);
-  border: 1px solid var(--global-divider-color);
-  border-left: 3px solid var(--strand);
-  border-radius: 12px;
-}
-
-.jr-card[data-strand="maths"] {
-  --strand: var(--strand-maths);
-}
-
-.jr-card[data-strand="programming"] {
-  --strand: var(--strand-programming);
-}
-
-.jr-card[data-strand="brain"] {
-  --strand: var(--strand-brain);
-}
-
-.jr-card[data-strand="career"] {
-  --strand: var(--strand-career);
-}
-
-.jr-card:target {
-  border-color: var(--strand);
-}
-
-.jr-card summary {
-  display: block;
-  position: relative;
-  padding: 0.95rem 2.6rem 1rem 1.15rem;
-  cursor: pointer;
-  list-style: none;
-  border-radius: 12px;
-}
-
-.jr-card summary::-webkit-details-marker {
-  display: none;
-}
-
-.jr-card summary::after {
-  content: "";
-  position: absolute;
-  top: 1.35rem;
-  right: 1.1rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 2px solid var(--global-text-color-light);
-  border-bottom: 2px solid var(--global-text-color-light);
-  transform: rotate(45deg);
-  transition: transform 0.2s ease;
-}
-
-.jr-card[open] summary::after {
-  transform: rotate(-135deg);
-  top: 1.55rem;
-}
-
-.jr-card summary:hover .jr-title {
-  color: var(--global-theme-color);
-}
-
-/* the dot sits on the rail */
-.jr-dot {
-  position: absolute;
-  left: calc(-1.6rem - 12px);
-  top: 1.2rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--strand);
-  box-shadow: 0 0 0 4px var(--global-bg-color);
-}
-
-.jr-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
-  margin-bottom: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-}
-
-.jr-strand {
-  color: var(--strand);
-  text-transform: uppercase;
-}
-
 .jr-when {
-  color: var(--global-text-color-light);
+  flex: 0 0 5.9rem;
+  padding-top: 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--rt-dim);
+}
+
+.jr-what {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .jr-title {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--global-text-color);
+  color: var(--strand-career);
+}
+
+.jr-step.is-spark .jr-title {
+  color: var(--rt-hi);
+}
+
+.jr-step.is-related .jr-title {
+  color: #fff;
 }
 
 .jr-org {
   display: block;
-  font-size: 0.9rem;
-  color: var(--global-text-color-light);
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--rt-dim);
 }
 
-.jr-summary {
+.jr-running {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.7rem;
+  color: var(--rt-bg);
+  background: var(--rt-hi);
+}
+
+.jr-panel {
+  padding: 0.6rem 0.85rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.jr-panel p {
+  margin: 0 0 0.6rem;
+}
+
+.jr-panel ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+}
+
+.jr-panel li {
+  margin-bottom: 0.3rem;
+}
+
+.jr-uses {
+  color: var(--rt-hi);
+}
+
+.jr-btn {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.75rem;
+  color: var(--rt-hi);
+  background: transparent;
+  border: 1px solid var(--rt-hi);
+  cursor: pointer;
+}
+
+.jr-btn:hover {
+  color: var(--rt-bg);
+  background: var(--rt-hi);
+}
+
+.jr-pulse-btn {
+  margin-bottom: 0.6rem;
+}
+
+/* ------------------------------- circuit ---------------------------------- */
+
+.jr-side {
+  flex: 2 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// beside the timeline, the circuit stays in view while a long step is read
+@media (min-width: 1000px) {
+  .jr-side {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.jr-cmd {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--rt-dim);
+}
+
+.jr-side-head h3 {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--strand-career);
+}
+
+.jr-side-head p:not(.jr-cmd) {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--rt-dim);
+}
+
+.jr-circuit {
+  border: 4px double var(--rt-line);
+}
+
+.jr-svg {
   display: block;
-  margin-top: 0.5rem;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--global-text-color);
-}
-
-.jr-body {
-  padding: 0 1.15rem 1.1rem;
-  border-top: 1px dashed var(--global-divider-color);
-  margin: 0 0.4rem;
-  padding-top: 0.9rem;
-}
-
-.jr-body-label {
-  margin: 0 0 0.35rem;
+  width: 100%;
+  height: auto;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--global-text-color-light);
 }
 
-.jr-body ul {
-  margin: 0 0 0.9rem;
-  padding-left: 1.2rem;
-  font-size: 0.93rem;
+.jr-outline {
+  fill: none;
+  stroke: #2f5a28;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
 }
 
-.jr-body li {
-  margin-bottom: 0.2rem;
+.jr-folds {
+  fill: none;
+  stroke: #1d3a1a;
+  stroke-width: 1.5;
 }
 
-.jr-applied {
-  margin: 0 0 0.9rem;
-  font-size: 0.93rem;
+.jr-wire {
+  stroke: #26461f;
+  stroke-width: 3;
+  stroke-linecap: square;
 }
 
-.jr-applied .jr-body-label {
-  display: inline;
-  margin-right: 0.4rem;
+.jr-wire.is-lit {
+  stroke: var(--c);
 }
 
-.jr-cert-btn {
-  color: var(--strand);
-  border-color: var(--strand);
+.jr-region {
+  font-size: 12px;
+  letter-spacing: 0.04em;
 }
 
-.jr-cert-btn:hover {
-  background: var(--strand);
-  border-color: var(--strand);
-  color: var(--global-bg-color);
+.jr-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.jr-hit {
+  fill: transparent;
+}
+
+.jr-core {
+  fill: var(--c);
+  transition: opacity 0.2s;
+}
+
+.jr-ring {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.jr-label {
+  font-size: 11px;
+  fill: var(--c);
+  opacity: 0.85;
+}
+
+.jr-node:hover .jr-label,
+.jr-node:focus-visible .jr-label {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.has-lit .jr-node:not(.is-lit) .jr-core {
+  opacity: 0.45;
+}
+
+.has-lit .jr-node:not(.is-lit) .jr-label {
+  opacity: 0.4;
+}
+
+.jr-node.is-lit .jr-core {
+  filter: drop-shadow(0 0 5px var(--c));
+}
+
+.jr-node.is-lit .jr-label {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.jr-node.is-picked .jr-ring {
+  opacity: 1;
+}
+
+.jr-battery path {
+  fill: none;
+  stroke: var(--rt-hi);
+  stroke-width: 2.5;
+}
+
+.jr-spark-label {
+  font-size: 12px;
+  fill: var(--rt-hi);
+}
+
+.jr-spark-label .jr-dim {
+  fill: var(--rt-dim);
+}
+
+/* the spark's pulse: current runs up from the battery */
+.is-pulsing .jr-core {
+  animation: jr-fire 1.4s ease-out both;
+  animation-delay: var(--d);
+}
+
+.is-pulsing .jr-wire {
+  animation: jr-wire 1.4s ease-out both;
+  animation-delay: var(--d);
+}
+
+@keyframes jr-fire {
+  0% { opacity: 0.45; }
+  25% { opacity: 1; fill: #fff; filter: drop-shadow(0 0 8px var(--c)); }
+  100% { opacity: 1; }
+}
+
+@keyframes jr-wire {
+  0% { stroke: #26461f; }
+  20% { stroke: #ffd36b; }
+  100% { stroke: var(--c); }
+}
+
+.jr-info {
+  min-height: 6rem;
+  padding: 1rem 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border: 1px solid var(--rt-line);
+}
+
+.jr-info p {
+  margin: 0;
+}
+
+.jr-info-course {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.jr-info-course > div {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.jr-info-title {
+  font-weight: 600;
+  color: var(--strand-career);
+}
+
+.jr-info-title.jr-hi {
+  color: var(--rt-hi);
+}
+
+.jr-info-meta {
+  margin: 0.1rem 0 0.5rem !important;
+  color: var(--rt-dim);
+}
+
+.jr-info-used span {
+  color: var(--strand-career);
+}
+
+.jr-hint {
+  color: var(--rt-dim);
+}
+
+.jr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--rt-dim);
+}
+
+.jr-legend i {
+  font-style: normal;
+}
+
+/* --------------------------- phones: package list ------------------------- */
+
+.jr-pkg-group {
+  border-top: 1px solid #1d3a1a;
+}
+
+.jr-pkg-group summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: var(--c);
+  cursor: pointer;
+  list-style: none;
+}
+
+.jr-pkg-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.jr-pkg-group summary::before {
+  content: "▸ ";
+}
+
+.jr-pkg-group[open] summary::before {
+  content: "▾ ";
+}
+
+.jr-pkg-group summary span:first-child {
+  flex: 1;
+}
+
+.jr-pkg-n,
+.jr-pkg-year {
+  font-size: 0.78rem;
+  color: var(--rt-dim);
+}
+
+.jr-pkg-group ul {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0 0 0 1.1rem;
+}
+
+.jr-pkg-group li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  font-size: 0.82rem;
+}
+
+.jr-pkg-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.jr-pkg-cert {
+  padding: 0.25rem 0;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--rt-hi);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.jr-pkg-spark {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--rt-hi);
+  border-top: 1px solid #1d3a1a;
+}
+
+@media (max-width: 639px) {
+  .jr-wide-only {
+    display: none !important;
+  }
+
+  .jr-narrow-only {
+    display: block;
+  }
+
+  .jr-pulse-btn {
+    display: none;
+  }
+
+  .jr-when {
+    flex-basis: 4.9rem;
+  }
+
+  .jr-panel {
+    padding-left: 0.85rem;
+  }
 }
 
 /* ---------------------------- certificate viewer -------------------------- */
@@ -386,31 +581,9 @@ html[data-theme="dark"] {
   object-fit: contain;
 }
 
-/* -------------------------------- phones ---------------------------------- */
-
-@media (max-width: 575px) {
-  .jr-items {
-    padding-left: 1.1rem;
-  }
-
-  .jr-dot {
-    left: calc(-1.1rem - 12px);
-  }
-
-  .jr-card summary {
-    padding: 0.85rem 2.4rem 0.9rem 0.95rem;
-  }
-
-  .jr-order {
-    width: 100%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .jr-card summary::after,
-  .jr-chip,
-  .jr-order,
-  .jr-cert-btn {
-    transition: none;
+  .is-pulsing .jr-core,
+  .is-pulsing .jr-wire {
+    animation: none;
   }
 }
