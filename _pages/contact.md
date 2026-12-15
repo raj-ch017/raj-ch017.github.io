@@ -2,9 +2,9 @@
 layout: page
 title: contact
 permalink: /contact/
-description: finger rajdeep
+description: ping rajdeep
 nav: true
-nav_order: 6
+nav_order: 4
 ---
 
 {%- assign s = site.data.socials -%}

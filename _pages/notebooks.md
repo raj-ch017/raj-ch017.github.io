@@ -1,9 +1,10 @@
 ---
+published: false  # set to true (and nav: true) to bring the tab back
 layout: page
 title: notebooks
 permalink: /notebooks/
 description: jupyter-book list --shelf
-nav: true
+nav: false  # hidden until the books are finished (Jan 2027)
 nav_order: 5
 ---
 

@@ -21,3 +21,13 @@ Right now, I am a scientific trainee at EMBL Rome, where I lead the analysis for
 Previously, I have worked as a Technical Editor at [Packt](https://learning.packt.com/home;seoMode=true) and as an Online Mathematics Tutor. Each role has been meaningful to me in its own way. As I keep learning and picking up new interests, I want to keep working in places where I can express myself (what self?), meet interesting people, and create things just for the fun of it.
 
 Outside the lab, I watch Formula 1, read obscure historical facts, fall down philosophical rabbit holes, and learn mathematics for the joy of it.
+
+<section class="rt-journey" id="journey" markdown="0">
+<div class="rt-journey-head">
+  <div class="rh-cmd">$ ./journey --full</div>
+  <h2>Journey</h2>
+  <p>A timeline of my journey so far! The experiences have been incredibly meaningful to me. The courses I have taken have each played a role.</p>
+  <p class="rt-journey-tip">Click on any experience to see how it ties into my learning journey.</p>
+</div>
+{% include journey_timeline.liquid %}
+</section>

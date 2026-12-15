@@ -1,10 +1,10 @@
 # -----------------------------------------------------------------------------
-# The Journey timeline (page: /journey/)
+# The Journey timeline (shown on /about/#journey)
 #
 # One entry per milestone. The page sorts them by `start`, so the order in this
 # file does not matter. To add a milestone, copy any entry and change it.
 #
-#   id        short unique name, no spaces (also used for links: /journey/#neuromatch)
+#   id        short unique name, no spaces (also used for links: /about/#neuromatch)
 #   title     what it is
 #   org       provider / employer / institution
 #   period    text shown on the card, e.g. "Jul 2023" or "Feb 2026 – present"
@@ -15,6 +15,13 @@
 #   applied   optional: what you did with it
 #   cert      optional: path to a certificate (PDF or image), e.g.
 #             assets/certificates/my-course.pdf
+#
+# Career & education entries (strand: career) and the spark make up the
+# timeline. Everything else is a course and becomes a node in the circuit.
+#   label     courses: the short name shown in the circuit
+#   short     career: short place name used in "Used at: ..." (e.g. IISc)
+#   uses      career: the course ids that light up when this step is opened
+#   timeline  set to false to keep an entry out of the timeline
 # -----------------------------------------------------------------------------
 
 # ----------------------------------- 2026 -------------------------------------
@@ -25,6 +32,8 @@
   period: Feb 2026 – present
   start: "2026-02"
   strand: career
+  short: "EMBL Rome"
+  uses: [neuromatch, python-for-research, qbio, computational-thinking]
   summary: Rome wasn't built in a day, and neither were my skills. But here I was, joining one of Europe's finest research organizations! In the Gross Group, I lead the analysis on a project asking how the paraventricular thalamus (PVT) shapes behavior when mice face a motivational conflict.
   points:
     - Lead the analysis on a PhD project in the Gross Group, with the freedom to choose tools and methods and regular feedback from my mentor, PhD student Michela.
@@ -39,6 +48,7 @@
   period: Apr 2026
   start: "2026-04"
   strand: career
+  timeline: false   # kept for a future teaching & outreach section
   summary: >-
     Full circle! Four years after my first Python crash course, I was on the other side, helping teach Python at EMBL. I volunteered as an online helper for a 3-day course open to the whole of EMBL, with around 30 PhD students, postdocs, and staff taking part.
     
@@ -52,6 +62,7 @@
   period: Dec 2024
   start: "2024-12"
   strand: programming
+  label: "Quantitative biology"
   summary: Working in a science lab, I saw how much of biology now runs on data. This MIT workshop-style course was a quick tour of the computational tools behind it, using MATLAB, Python, and R to solve problems ranging from population biology and enzyme kinetics to visual neuroscience, gene expression, and genomics.
   cert: assets/certificates/mitx-quantitative-biology.pdf
 
@@ -61,6 +72,8 @@
   period: Jul 2024 – Apr 2025
   start: "2024-07"
   strand: career
+  short: "IISc"
+  uses: [harvardx-neuro, neuromatch, python-for-research, scripting-python, qbio]
   summary: Finally merged into the neuroscience lane! I joined the Sensation to Action Lab at the Centre for Neuroscience, IISc, under the supervision of Anupama Sathyamurthy. I was part of a team of three studying stress and decision-making in mice. It was my first taste of real research, and I quickly learned that it is messy. No two mice behave the same, so you have to stay sharp to spot subtle effects and sometimes trust your intuition.
   points:
     - Helped design and build a behavioral assay for mice from scratch
@@ -77,6 +90,8 @@
   period: Oct 2023 – Jun 2024
   start: "2023-10"
   strand: career
+  short: "Packt"
+  uses: [python-crash-course, programming-python, computational-thinking, scripting-python]
   summary: Back on the grind after four-months of job-hunting! This LinkedIn find kept me in tech while I searched for a research role. Across about 20 books in Python, C++ and Julia, I made sure the code worked and the explanations were clear.
   points:
     - Technical editing on around 20 books covering Python, C++ and Julia.
@@ -91,6 +106,7 @@
   period: Jul 2023
   start: "2023-07"
   strand: brain
+  label: "Computational neuroscience (Neuromatch)"
   summary: Modelling approaches for understanding how the brain works, from neurons to decisions.
   points:
     - Intro to modelling.
@@ -107,6 +123,7 @@
   period: May 2023
   start: "2023-05"
   strand: brain
+  label: "Fundamentals of neuroscience"
   summary: The focus then shifted to studying the brain properly. Harvard's course started with the electrical properties of a single neuron, moved on to how neurons communicate in networks, and ended with the brain as a whole. It gave me the biological grounding before Neuromatch.
   cert: assets/certificates/harvard-fundamentals-neuroscience.png
 
@@ -116,6 +133,7 @@
   period: Mar 2023
   start: "2023-03"
   strand: maths
+  label: "Calculus: integration"
   summary: >-
     Part 2 in the Calculus sequence. After learning to take functions apart with derivatives, this course taught how to add them back up with integrals. And, of course, a hard-hitting realization emerged: Integration is much more difficult than Differentiation. :)
   cert: assets/certificates/mitx-calculus-integration.png
@@ -128,6 +146,7 @@
   period: Dec 2022
   start: "2022-12"
   strand: programming
+  label: "Scripting in Python"
   summary: A few months into my first job, I realized I was spending too much time on repetitive reports. This four-course specialization from Rice University taught me how to write Python scripts that read, clean, analyze, and plot data from files, which was exactly what I needed to automate that work.
   cert: assets/certificates/coursera-scripting-python.png
 
@@ -137,6 +156,7 @@
   period: Dec 2022
   start: "2022-12"
   strand: programming
+  label: "Computational thinking"
   summary: I realized that knowing how to write code is not the same as thinking through a problem with it. This two-course series, offered by MIT, helped fill that gap. It started with algorithms, complexity, and object-oriented programming. Later, the course introduced optimization, simulation, and the basics of statistics and machine learning.
   cert: assets/certificates/mitx-computational-thinking-python.png
 
@@ -146,6 +166,7 @@
   period: Sep 2022
   start: "2022-09"
   strand: programming
+  label: "Python for research"
   summary: Up to this point, the courses had been about learning the language. This course was the first time I used it as a researcher would, working with NumPy, pandas, and matplotlib through a series of case studies on real datasets. It was also where I started to see programming as a tool for doing science.
   applied: My Python case studies Jupyter Book.
   cert: assets/certificates/harvardx-python-for-research.png
@@ -156,6 +177,7 @@
   period: Aug 2022
   start: "2022-08"
   strand: maths
+  label: "Calculus: differentiation"
   summary: With Precalculus done, it was finally time for Calculus itself. Coming from engineering, I had used derivatives many times without really knowing why they worked. This course from MIT changed that, as it built up differentiation from limits and then applied it to approximations, optimizations, and related rates.
   cert: assets/certificates/mitx-calculus-differentiation.png
 
@@ -165,6 +187,8 @@
   period: Aug 2022 – May 2023
   start: "2022-08"
   strand: career
+  short: "Focus Edumatics"
+  uses: [algebra, precalculus, math-thinking-cs, calculus-differentiation, python-crash-course, programming-python]
   summary: >-
     My first job! I tutored US students from grades 5 to 12 in one-to-one sessions, which kept me close to maths. Preparing lesson plans every day made my understanding much deeper, and finding different ways to explain things until they clicked was challenging yet fun. The night shifts eventually took a toll on my health, so after ten months I moved on.
   points:
@@ -178,6 +202,7 @@
   period: Apr 2022
   start: "2022-04"
   strand: programming
+  label: "Programming in Python"
   summary: The crash course had given me the basic knowledge. But I wanted to write proper programs and not just short scripts. This four-course specialization delved deeper into Python, covering functions, modules, file I/O, and object-oriented programming.
   cert: assets/certificates/coursera-programming-python.png
 
@@ -189,6 +214,7 @@
   period: Dec 2021
   start: "2021-12"
   strand: programming
+  label: "Python crash course"
   summary: I wanted to learn a general-purpose programming language, and that is how I started my journey into Python. This crash course introduced the basics of Python and related constructs, such as loops and data structures. 
   cert: assets/certificates/coursera-crash-course-python.png
 
@@ -198,6 +224,7 @@
   period: Nov 2021
   start: "2021-11"
   strand: maths
+  label: "Mathematical thinking in CS"
   summary: So far, the courses I have completed have focused on building my foundation in engineering mathematics. But I was intrigued by mathematical topics that could be applied in programming. Hence, I ended up enrolling in this course to better understand how mathematical principles can be used as a guide for writing logically sound code.
   cert: assets/certificates/cousera-mathematical-thinking-cs.png
 
@@ -207,6 +234,7 @@
   period: Oct 2021
   start: "2021-10"
   strand: maths
+  label: "Precalculus"
   summary: With fundamentals in Algebra rebuilt, the next goal was to go through the concepts required for Calculus. Enrolling in this three-course specialization helped build my understanding of functions, their properties, and how they are used for modeling real-world phenomena.
   cert: assets/certificates/coursera-precalculus.png
 
@@ -216,6 +244,7 @@
   period: Oct 2021
   start: "2021-10"
   strand: programming
+  label: "Intro to MATLAB"
   summary: Alongside rebuilding my maths skill, I wanted to start learning programming as well. MATLAB was the obvious choice for an engineering student. The course introduced the basics through MATLAB, from variables and matrices to loops, functions and plotting.
   cert: assets/certificates/coursera-intro-matlab.png
 
@@ -225,6 +254,7 @@
   period: Sep 2021
   start: "2021-09"
   strand: maths
+  label: "Algebra: elementary to advanced"
   summary: >-
     I found myself going through my engineering courses without a deeper understanding. The problem was easy to identify: My math skills were poor. I had trouble solving equations. I decided to solidify my foundations and enrolled in this three-course specialization offered by Johns Hopkins University on Coursera.
   cert: assets/certificates/coursera-algebra.png
@@ -234,9 +264,10 @@
 - id: spark
   title: The spark
   org: COVID-19 Pandemic, 2020
-  period: 2020
+  period: Apr 2020
   start: "2020-04"
   strand: brain
+  short: "the spark"
   summary: A pandemic-fuelled binge of brain documentaries, combined with tons of self-reflection, turned my attention back to the brain. This time, I could not resist the pull, let myself be guided by my curiosity, and that became my entry point into neuroscience.
 
 # ----------------------------------- 2018 -------------------------------------
@@ -244,8 +275,10 @@
 - id: btech
   title: Bachelor of Technology in Mechanical Engineering
   org: Maulana Abul Kalam Azad University of Technology (MAKAUT), Kolkata
-  period: 2018 – 2022
+  period: Aug 2018 – Jun 2022
   start: "2018-08"
   strand: career
+  short: "MAKAUT"
+  uses: [matlab]
   summary: Upon graduating from high school, I was interested in Physics and Psychology. Initially, I wanted to pursue a degree in Psychology, but circumstances
           led me towards engineering. Mechanical seemed like applied Physics in disguise, so I chose it.

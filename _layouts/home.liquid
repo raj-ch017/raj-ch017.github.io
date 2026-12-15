@@ -11,9 +11,16 @@ layout: default
     <section class="rh-hero">
       <div class="rh-dim">Last login: {{ site.time | date: '%a %b %d %H:%M' }} from embl-rome</div>
       <h1 class="rh-title">Hi, I'm {{ site.first_name }}.</h1>
+      <p class="rh-tagline">
+        <span>{{ page.tagline_from | default: "engineer" }}</span>
+        <svg class="rh-spike" viewBox="0 0 120 34" aria-hidden="true" focusable="false">
+          <path pathLength="100" d="M0 24 H40 L46 22 L52 2 L58 32 L64 26 L70 24 H120" />
+        </svg>
+        <span>{{ page.tagline_to | default: "neuroscientist" }}</span>
+      </p>
       <p class="rh-lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
       <div class="rh-actions">
-        <a class="rt-btn rt-btn-solid" href="{{ '/journey/' | relative_url }}">[ Read my journey ]</a>
+        <a class="rt-btn rt-btn-solid" href="{{ '/about/' | relative_url }}">[ Read my journey ]</a>
         <a class="rt-btn" href="{{ '/cv/' | relative_url }}">[ Open CV ]</a>
       </div>
     </section>
@@ -51,7 +58,7 @@ layout: default
             </div>
           {%- endfor %}
         </div>
-        <a class="rh-more" href="{{ '/journey/' | relative_url }}">→ full timeline</a>
+        <a class="rh-more" href="{{ '/about/#journey' | relative_url }}">→ full timeline</a>
       </section>
     </div>
 
@@ -60,7 +67,14 @@ layout: default
       <dl>
         {%- for row in page.sysinfo %}
           <dt>{{ row.k }}</dt>
-          <dd>{{ row.v }}</dd>
+          {%- if row.v == "@clock" %}
+            <dd id="rome-clock">Rome (CET)</dd>
+          {%- elsif row.v == "@certs" %}
+            {%- assign certs = site.data.journey | where_exp: "e", "e.cert" | size %}
+            <dd>{{ certs }} certificates installed</dd>
+          {%- else %}
+            <dd>{{ row.v }}</dd>
+          {%- endif %}
         {%- endfor %}
         {%- if site.goatcounter_code %}
           <dt class="rh-visits" hidden>visitors</dt>
@@ -78,6 +92,23 @@ layout: default
 </div>
 
 <script src="{{ '/assets/js/brain.js' | relative_url | bust_file_cache }}" defer></script>
+<script>
+  // Live clock in Rome time for the SYSINFO box.
+  (function () {
+    const el = document.getElementById("rome-clock");
+    if (!el) return;
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: "short",
+    });
+    const tick = () => {
+      const parts = fmt.formatToParts(new Date());
+      const get = (type) => (parts.find((p) => p.type === type) || {}).value;
+      el.textContent = get("hour") + ":" + get("minute") + ":" + get("second") + " Rome";
+    };
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
 {%- if site.goatcounter_code %}
   <script>
     // Total visitors from GoatCounter; the line stays hidden if it can't load.
