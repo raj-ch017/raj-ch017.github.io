@@ -42,6 +42,11 @@ ninja.data = [{
           description: "Application of Python in Research",
           section: "Projects",handler: () => {
               window.location.href = "/projects/python_case_studies/";
+            },},{id: "projects-scripting-in-python",
+          title: 'Scripting in Python',
+          description: "Five course projects taken further, from GDP to birthdays",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/scripting_in_python/";
             },},{id: "projects-task-fmri-analysis",
           title: 'Task-fMRI Analysis',
           description: "Predicting Personality Traits from Cognitive Task Performance",
