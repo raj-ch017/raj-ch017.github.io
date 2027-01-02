@@ -37,7 +37,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/contact/";
           },
-        },{id: "projects-python-case-studies",
+        },{id: "projects-computational-thinking-with-python",
+          title: 'Computational Thinking with Python',
+          description: "Four course projects with bigger questions, from credit card debt to secret messages",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/computational_thinking/";
+            },},{id: "projects-python-case-studies",
           title: 'Python Case Studies',
           description: "Application of Python in Research",
           section: "Projects",handler: () => {
